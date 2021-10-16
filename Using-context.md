@@ -1,3 +1,9 @@
+### How it work?
+- Our `ThemeContext` has two fields with default value. They will be overrided at `<ThemeProvide>` by set `<ThemeContext.Provider value={value}>`.
+  - `theme: 'dark'`: Current theme.
+  -  `setTheme: (newTheme: string) => {}`: A function that allow to change current theme. At `<ThemeProvide>` it will be replace. It can be change a value in memory by use `useSate` or change a value in local storage by use `useLocalStorage`.
+  - https://github.com/amplication/amplication/blob/master/packages/amplication-client/src/Layout/ThemeProvider.tsx#L16
+
 ```ts
 // ThemeContext.ts
 
@@ -67,7 +73,8 @@ type Props = {
   children: React.ReactNode;
 };
 export default function ThemeProvider({ children }: Props) {
-  // Here we set value for ThemeContext by use useSate. We can use localStorage here
+
+  // Here we set value for ThemeContext by use useSate. We can use localStorage here.
   const [theme, setTheme] = useState('dark');
   const value = { theme, setTheme };
 
@@ -89,8 +96,3 @@ function App() {
   );
 }
 ```
-### How it work?
-- Our `ThemeConext` has two fields with default value. They will be override at `<ThemeProvide>` by set `<ThemeContext.Provider value={value}>`.
-  - `theme: 'dark'`: Current theme.
-  -  `setTheme: (newTheme: string) => {}`: A function that allow change current theme. At `<ThemeProvide>` it will be replace. It can be change an value in memory value by use `useSate` or change an value in local storage by use `useLocalStorage`.
-  - https://github.com/amplication/amplication/blob/master/packages/amplication-client/src/Layout/ThemeProvider.tsx#L16
