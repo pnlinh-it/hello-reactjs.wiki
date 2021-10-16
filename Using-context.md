@@ -6,7 +6,7 @@ import React from 'react';
 const ThemeContext = React.createContext({
   theme: 'dark',
   setTheme: (newTheme: string) => {
-    console.log(newTheme);
+    // It will never invoke, because it will be override in ThemeProvider component
   },
 });
 
@@ -67,6 +67,7 @@ type Props = {
   children: React.ReactNode;
 };
 export default function ThemeProvider({ children }: Props) {
+  // Here we set value for ThemeContext by use useSate. We can use localStorage here
   const [theme, setTheme] = useState('dark');
   const value = { theme, setTheme };
 
@@ -78,9 +79,6 @@ Update `App.tsx`
 // App.tsx
 
 function App() {
-  const [theme, setTheme] = useState('dark');
-  const value = { theme, setTheme };
-
   return (
     <ThemeProvider>
       <div className="App">
@@ -91,3 +89,8 @@ function App() {
   );
 }
 ```
+### How it work?
+- Our `ThemeConext` has two fields with default value. They will be override at `<ThemeProvide>` by set `<ThemeContext.Provider value={value}>`.
+  - `theme: 'dark'`: Current theme.
+  -  `setTheme: (newTheme: string) => {}`: A function that allow change current theme. At `<ThemeProvide>` it will be replace. It can be change an value in memory value by use `useSate` or change an value in local storage by use `useLocalStorage`.
+  - https://github.com/amplication/amplication/blob/master/packages/amplication-client/src/Layout/ThemeProvider.tsx#L16
