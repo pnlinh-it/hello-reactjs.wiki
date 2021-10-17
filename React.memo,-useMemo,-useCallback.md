@@ -44,7 +44,8 @@ export default React.memo(
 - Use `React.memo` with `function props`: Use `useCallback`.
   - When state change, parent component will re-render ➡ `handleClick` will create new ➡ `CountDisplay` will re-render.
   - So we need to use `useCallback` and `React.memo`.
-  - `CountDisplay` still re-render if `loading` is change. 
+  - `CountDisplay` **<ins>will not</ins>** re-render if `count` is change. 
+  - `CountDisplay` **<ins>still**</ins> re-render if `loading` is change. 
 ```ts
 function App() {
   const [count, setCount] = useState(0);
