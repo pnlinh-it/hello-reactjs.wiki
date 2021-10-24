@@ -1,6 +1,8 @@
 ## [Using Middleware to Enable Async Logic​](https://redux.js.org/tutorials/essentials/part-5-async-logic#using-middleware-to-enable-async-logic)
 
-![](https://redux.js.org/assets/images/ReduxAsyncDataFlowDiagram-d97ff38a0f4da0f327163170ccc13e80.gif)
+<img width=600 src="https://user-images.githubusercontent.com/11713395/138590654-01bc00ea-3520-4f96-8bf4-8e7d39daf172.gif" />
+
+
 
 - There are many ways:
   - Use [redux-thunk](https://github.com/reduxjs/redux-thunk): Called with `(dispatch, getState)` as its arguments
