@@ -10,11 +10,22 @@
 
 ### Store
 - https://redux.js.org/usage/configuring-your-store#the-solution-configurestore
-- https://redux.js.org/usage/code-splitting
+
+### Thunk
+- https://redux.js.org/usage/writing-logic-thunks
+
 ### Reducer
+- https://redux.js.org/usage/reducing-boilerplate
+- https://redux.js.org/usage/structuring-reducers/initializing-state
+- https://redux.js.org/usage/structuring-reducers/immutable-update-patterns
+- https://redux.js.org/usage/code-splitting
 - https://redux.js.org/usage/structuring-reducers/using-combinereducers
 - https://redux.js.org/usage/structuring-reducers/beyond-combinereducers
 - https://redux.js.org/usage/structuring-reducers/reusing-reducer-logic
+- https://redux.js.org/usage/structuring-reducers/refactoring-reducer-example
+### Selector
+- https://redux.js.org/usage/deriving-data-selectors
+
 ### Normalize Data
 - https://redux.js.org/usage/structuring-reducers/normalizing-state-shape
 - https://redux.js.org/usage/structuring-reducers/updating-normalized-data
